@@ -1,0 +1,123 @@
+#include <vector>
+#include <iostream>
+#include "Set.h"
+#include <bits/stdc++.h>
+#include "string"
+using namespace std;
+
+vector<int> numToXYZ(int number, int k, int m, int n){
+    // Takes in a number and returns the coordinance of the node with that number
+    vector<int> coordinance;
+    coordinance.push_back(((number%(n*m))%n));
+    coordinance.push_back(((number%(n*m))/n));
+    coordinance.push_back((number/(n*m)));
+    return coordinance;
+}
+
+int xyzToNum(vector<int> coordinance, int n, int m, int k){
+    int x = coordinance[0]+1;
+    int y = coordinance[1]+1;
+    int z = coordinance[2]+1;
+
+    int number = ((z*n*m)-1) - ((m-y)*n) - (n-x);
+
+    return number;
+}
+//TODO: am i sending numberOfSets right????
+void isConnected(Set node, Set touching, int &numberOfSets){
+        
+    //TODO: the reps might not compaire right
+    if(node.getRep() != touching.getRep()){
+        node.unionSet(node, touching);
+        numberOfSets++;
+    }
+}
+
+void together(Set node, vector<int> coordinance, vector<vector<vector<Set>>> galaxy, int n, int m, int k, int &numberOfSets){
+    //TODO
+    int x = coordinance[0];
+    int y = coordinance[1];
+    int z = coordinance[2];
+    
+    bool found = false;
+    Set touching = galaxy[z][y][x];
+
+    // Check node on all of the 6 sides of n
+    if(x+1 < n){
+        touching = galaxy[z][y][x+1];
+        isConnected(node, touching, numberOfSets);
+    }
+
+    if(x-1 >= 0){
+        touching = galaxy[z][y][x-1];
+        isConnected(node, touching, numberOfSets);
+    }
+
+    if(y+1 < m){
+        touching = galaxy[z][y+1][x];
+        isConnected(node, touching, numberOfSets);
+    }
+
+    if(y-1 >= 0){
+        touching = galaxy[z][y-1][x];
+        isConnected(node, touching, numberOfSets);
+    }
+
+    if(z+1 < k){
+        touching = galaxy[z+1][y][x];
+        isConnected(node, touching, numberOfSets);
+    }
+
+    if(z-1 >= 0){
+        touching = galaxy[z-1][y][x];
+        isConnected(node, touching, numberOfSets);
+    }
+}
+
+int main() {
+    //add numbers in month
+    //add number and call make set (sets + 1)
+    //check around and call union on all touching (when union called set -1)
+    //if set == 1 then numMonths + 1 and  continue
+
+    // Set the input variables
+    string s;
+    string t;
+
+    int n;
+    int m;
+    int k;
+    int l;
+
+    int p;
+    int d; //TODO we need to take all in and work backwards though it
+    int numMonths = 0;
+
+    // Take in dementions and months n,m,k,l
+    getline(cin,s);
+    stringstream S(s);
+
+    getline(S,t,' ');
+    n = stoi(t);
+    getline(S,t,' ');
+    m = stoi(t);
+    getline(S,t,' ');
+    k = stoi(t);
+    getline(S,t,' ');
+    l = stoi(t);
+
+    vector<vector<vector<Set>>> galaxy(k);
+    vector<vector<Set>> vecM(m);
+    vector<Set> vecN(n);
+
+    for (int arrayK = 0; arrayK < k; arrayK++) {
+        for (int arrayM = 0; arrayM < m; arrayM++) {
+            vecM.push_back(vecN);
+            vecN.clear();
+        }
+        galaxy.push_back(vecM);
+        vecM.clear();
+    }
+    //for p add all of the d then check if numberOfSets is still 1 if so numMonths++ else break and return
+    return 0;
+}
