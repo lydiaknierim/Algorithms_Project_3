@@ -7,8 +7,11 @@
 #include "Set.h"
 using namespace std;
 
-Set::Set(int num){
-    number = num;
+Set::Set(){
+}
+
+void Set::setRep(Set x){
+    rep = &x;
 }
 
 void Set::makeSet(Set x) {
@@ -16,34 +19,33 @@ void Set::makeSet(Set x) {
     x.rank = 0;
 }
 
-void Set::setRep(Set x){
-    rep = &x;
-}
-Set * Set::getRep(){
-    return rep;
-}
-void unionSet(Set x, Set y){
-    link(x, y);
+void Set::setRank(int x){
+    rank = x;
 }
 
-void link(Set x, Set y){
-    if(x.getRank() > y.getRank()){
-        y.setRep(x);
-    }
-    else{
-        x.setRep(y);
-        if(x.getRank() == y.getRank()){
-            y.setRank(y.getRank()+1);
-        }
-    }
+Set * Set::getRep(){
+    return rep;
 }
 
 int Set::getRank(){
     return rank;
 }
 
-void Set::setRank(Set x){
-    rank = x.getRank();
+void Set::link(Set x, Set y){
+    if(x.getRank() > y.getRank()){
+        y.setRep(x);
+    }
+    else{
+        x.setRep(y);
+        if(x.getRank() == y.getRank()){
+            int temp = y.getRank();
+            y.setRank(temp+1);
+        }
+    }
+}
+
+void Set::unionSet(Set x, Set y){
+    link(x, y);
 }
 
 Set* Set::findSet(Set x){

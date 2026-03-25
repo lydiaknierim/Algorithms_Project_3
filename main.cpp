@@ -23,18 +23,17 @@ int xyzToNum(vector<int> coordinance, int n, int m, int k){
 
     return number;
 }
-//TODO: am i sending numberOfSets right????
+//TODO: idk if im sending numberOfSets corectly
 void isConnected(Set node, Set touching, int &numberOfSets){
         
     //TODO: the reps might not compaire right
     if(node.getRep() != touching.getRep()){
-        node.unionSet(node, touching);
+        touching.unionSet(node, touching);
         numberOfSets++;
     }
 }
 
 void together(Set node, vector<int> coordinance, vector<vector<vector<Set>>> galaxy, int n, int m, int k, int &numberOfSets){
-    //TODO
     int x = coordinance[0];
     int y = coordinance[1];
     int z = coordinance[2];
@@ -91,7 +90,8 @@ int main() {
 
     int p;
     int d; //TODO we need to take all in and work backwards though it
-    int numMonths = 0;
+    int numMonths = 1;
+    int numberOfSets = 0;
 
     // Take in dementions and months n,m,k,l
     getline(cin,s);
@@ -106,18 +106,49 @@ int main() {
     getline(S,t,' ');
     l = stoi(t);
 
-    vector<vector<vector<Set>>> galaxy(k);
-    vector<vector<Set>> vecM(m);
+    vector<vector<vector<Set>>> galaxy;
+    vector<vector<Set>> vecM;
     vector<Set> vecN(n);
+    vector<vector<int>> months;
+    vector<int> deleteNumbers;
 
     for (int arrayK = 0; arrayK < k; arrayK++) {
         for (int arrayM = 0; arrayM < m; arrayM++) {
             vecM.push_back(vecN);
-            vecN.clear();
         }
         galaxy.push_back(vecM);
-        vecM.clear();
     }
-    //for p add all of the d then check if numberOfSets is still 1 if so numMonths++ else break and return
+
+    for (int i = l; i > 0; --i) {
+        getline(cin,s);
+        stringstream S(s);
+        getline(S,t,' ');
+
+        p = stoi(t);
+
+        for (int j = p; j > 0; j--) {
+            getline(S,t,' ');
+            d = stoi(t);
+            deleteNumbers.push_back(d);
+        }
+        months.push_back(deleteNumbers);
+        deleteNumbers.clear();
+    }
+
+    for(int j = months.size()-1; j > 0; j--){
+        for(int k = months[j].size()-1; k > 0; k--){
+            int number = months[j][k];
+            cout << "number " << number << endl;
+            vector<int> coordinate = numToXYZ(number,k,m,n);
+            Set node = galaxy[coordinate[2]][coordinate[1]][coordinate[0]];
+            together(node, coordinate, galaxy, n, m, k, numberOfSets);
+            if(numberOfSets > 1){
+                cout << numMonths << endl;
+                return 0;
+            }
+        }
+        numMonths++;
+    }
+    cout << numMonths << endl;
     return 0;
 }

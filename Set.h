@@ -10,18 +10,17 @@ using namespace std;
 class Set {
 
     public:
-    Set(int num);
-    Set* findSet(Set x);
-    void unionSet(Set x, Set y);
-    void makeSet(Set x);
+    Set();
     void setRep(Set x);
+    void makeSet(Set x);
+    void setRank(int x);
     Set* getRep();
-    void link(Set x, Set y);
     int getRank();
-    void setRank(Set x);
-
+    void link(Set x, Set y);
+    void unionSet(Set x, Set y);
+    Set* findSet(Set x);
+    
     private:
-    int number;
     int rank;
     Set* rep;
 };
