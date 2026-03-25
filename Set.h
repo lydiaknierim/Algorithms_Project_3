@@ -11,7 +11,7 @@ class Set {
 
     public:
     Set();
-    void setRep(Set x);
+    void setRep(Set* x);
     void makeSet(Set x);
     void setRank(int x);
     Set* getRep();
@@ -21,7 +21,6 @@ class Set {
     Set* findSet(Set x);
     
     private:
-    int number;
     int rank;
     Set* rep;
 };

@@ -8,15 +8,14 @@
 using namespace std;
 
 Set::Set(){
-    number = 2;
 }
 
-void Set::setRep(Set x){
-    rep = &x;
+void Set::setRep(Set* x){
+    rep = x;
 }
 
 void Set::makeSet(Set x) {
-    x.setRep(x);
+    x.setRep(&x);
     x.rank = 0;
 }
 
@@ -24,7 +23,7 @@ void Set::setRank(int x){
     rank = x;
 }
 
-Set * Set::getRep(){
+Set* Set::getRep(){
     return rep;
 }
 
@@ -34,10 +33,10 @@ int Set::getRank(){
 
 void Set::link(Set x, Set y){
     if(x.getRank() > y.getRank()){
-        y.setRep(x);
+        y.setRep(&x);
     }
     else{
-        x.setRep(y);
+        x.setRep(&y);
         if(x.getRank() == y.getRank()){
             int temp = y.getRank();
             y.setRank(temp+1);
@@ -54,7 +53,7 @@ Set* Set::findSet(Set x){
     if(temp != x.getRep()){
         Set parent = *x.getRep();
         Set parentRep = *findSet(parent);
-        x.setRep(parentRep);
+        x.setRep(&parentRep);
     }
     return x.getRep();
 }

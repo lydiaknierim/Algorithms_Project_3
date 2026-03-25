@@ -24,54 +24,67 @@ int xyzToNum(vector<int> coordinance, int n, int m, int k){
     return number;
 }
 //TODO: idk if im sending numberOfSets corectly
-void isConnected(Set node, Set touching, int &numberOfSets){
-        
+void isConnected(Set node, Set* touching, int &numberOfSets){
+    Set nodeTouching = *touching;
+    
     //TODO: the reps might not compaire right
-    cout << "nodeRep " << node.getRep() << " touchingRep " << touching.getRep() << endl;
-    if(node.getRep() != touching.getRep() && touching.getRep() != 0){ 
+    cout << "nodeRep " << node.getRep() << " touchingRep " << nodeTouching.getRep() << endl;
+    if(node.getRep() != nodeTouching.getRep()){
         cout << "union" << endl;
-        touching.unionSet(node, touching);
+        nodeTouching.unionSet(node, nodeTouching);
         numberOfSets--;
     }
 }
 
-void together(Set node, vector<int> coordinance, vector<vector<vector<Set>>> galaxy, int n, int m, int k, int &numberOfSets){
+void together(Set node, vector<int> coordinance, vector<vector<vector<Set*>>> galaxy, int n, int m, int k, int &numberOfSets){
     int x = coordinance[0];
     int y = coordinance[1];
     int z = coordinance[2];
     
     bool found = false;
-    Set touching = galaxy[z][y][x];
+    Set* touching = galaxy[z][y][x];
 
     // Check node on all of the 6 sides of n
     if(x+1 < n){
         touching = galaxy[z][y][x+1];
-        isConnected(node, touching, numberOfSets);
+        if (touching != NULL){
+            isConnected(node, touching, numberOfSets);
+        }
     }
 
     if(x-1 >= 0){
         touching = galaxy[z][y][x-1];
-        isConnected(node, touching, numberOfSets);
+        if (touching != NULL){
+            isConnected(node, touching, numberOfSets);
+        }
     }
 
     if(y+1 < m){
         touching = galaxy[z][y+1][x];
-        isConnected(node, touching, numberOfSets);
+        if (touching != NULL){
+            isConnected(node, touching, numberOfSets);
+        }
     }
 
     if(y-1 >= 0){
         touching = galaxy[z][y-1][x];
-        isConnected(node, touching, numberOfSets);
+        if (touching != NULL){
+            isConnected(node, touching, numberOfSets);
+        }
     }
 
     if(z+1 < k){
         touching = galaxy[z+1][y][x];
-        isConnected(node, touching, numberOfSets);
+        if (touching != NULL){
+            isConnected(node, touching, numberOfSets);
+        }
     }
 
     if(z-1 >= 0){
         touching = galaxy[z-1][y][x];
-        isConnected(node, touching, numberOfSets);
+        if (touching != NULL){
+            isConnected(node, touching, numberOfSets);
+        }
     }
 }
 
@@ -108,9 +121,9 @@ int main() {
     getline(S,t,' ');
     l = stoi(t);
 
-    vector<vector<vector<Set>>> galaxy;
-    vector<vector<Set>> vecM;
-    vector<Set> vecN(n);
+    vector<vector<vector<Set*>>> galaxy;
+    vector<vector<Set*>> vecM;
+    vector<Set*> vecN(n);
     vector<vector<int>> months;
     vector<int> deleteNumbers;
 
@@ -140,12 +153,13 @@ int main() {
     for(int j = months.size()-1; j >= 0; j--){
         for(int k = months[j].size()-1; k >= 0; k--){
             int num = months[j][k];
-            Set currNode = Set();
+            Set node = Set();
+            Set* currNode = &node;
             vector<int> coordinate = numToXYZ(num,k,m,n);
             galaxy[coordinate[2]][coordinate[1]][coordinate[0]] = currNode;
-            currNode.makeSet(currNode);
+            node.makeSet(node);
             numberOfSets++;
-            together(currNode, coordinate, galaxy, n, m, k, numberOfSets);
+            together(node, coordinate, galaxy, n, m, k, numberOfSets);
             cout << "number of sets " << numberOfSets << endl;  
         }
 
