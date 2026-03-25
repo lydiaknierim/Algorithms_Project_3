@@ -27,9 +27,11 @@ int xyzToNum(vector<int> coordinance, int n, int m, int k){
 void isConnected(Set node, Set touching, int &numberOfSets){
         
     //TODO: the reps might not compaire right
-    if(node.getRep() != touching.getRep()){
+    cout << "nodeRep " << node.getRep() << " touchingRep " << touching.getRep() << endl;
+    if(node.getRep() != touching.getRep() && touching.getRep() != 0){ 
+        cout << "union" << endl;
         touching.unionSet(node, touching);
-        numberOfSets++;
+        numberOfSets--;
     }
 }
 
@@ -90,7 +92,7 @@ int main() {
 
     int p;
     int d; //TODO we need to take all in and work backwards though it
-    int numMonths = 1;
+    int numMonths = 0;
     int numberOfSets = 0;
 
     // Take in dementions and months n,m,k,l
@@ -135,20 +137,24 @@ int main() {
         deleteNumbers.clear();
     }
 
-    for(int j = months.size()-1; j > 0; j--){
-        for(int k = months[j].size()-1; k > 0; k--){
-            int number = months[j][k];
-            cout << "number " << number << endl;
-            vector<int> coordinate = numToXYZ(number,k,m,n);
-            Set node = galaxy[coordinate[2]][coordinate[1]][coordinate[0]];
-            together(node, coordinate, galaxy, n, m, k, numberOfSets);
-            if(numberOfSets > 1){
-                cout << numMonths << endl;
-                return 0;
-            }
+    for(int j = months.size()-1; j >= 0; j--){
+        for(int k = months[j].size()-1; k >= 0; k--){
+            int num = months[j][k];
+            Set currNode = Set();
+            vector<int> coordinate = numToXYZ(num,k,m,n);
+            galaxy[coordinate[2]][coordinate[1]][coordinate[0]] = currNode;
+            currNode.makeSet(currNode);
+            numberOfSets++;
+            together(currNode, coordinate, galaxy, n, m, k, numberOfSets);
+            cout << "number of sets " << numberOfSets << endl;  
+        }
+
+        if(numberOfSets > 1){
+            cout << numMonths <<"found it" << endl;
+            return 0;
         }
         numMonths++;
     }
-    cout << numMonths << endl;
+    cout << numMonths << "hit the end of it all" << endl;
     return 0;
 }

@@ -21,6 +21,7 @@ class Set {
     Set* findSet(Set x);
     
     private:
+    int number;
     int rank;
     Set* rep;
 };

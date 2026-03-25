@@ -8,6 +8,7 @@
 using namespace std;
 
 Set::Set(){
+    number = 2;
 }
 
 void Set::setRep(Set x){
