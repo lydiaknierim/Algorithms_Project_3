@@ -11,16 +11,19 @@ class Set {
 
     public:
     Set();
-    void setRep(Set* x);
-    void makeSet(Set x);
+    void setRep(int x);
+    void makeSet(int x);
     void setRank(int x);
-    Set* getRep();
+    int getRep();
     int getRank();
     void link(Set x, Set y);
     void unionSet(Set x, Set y);
-    Set* findSet(Set x);
+    int findSet(Set x);
+    void setNumber(int x);
+    int getNumber();
     
     private:
+    int number;
     int rank;
-    Set* rep;
+    int rep;
 };

@@ -7,53 +7,54 @@
 #include "Set.h"
 using namespace std;
 
-Set::Set(){
+void Set::setNumber(int x){
+    this->number = x;
+}
+int Set::getNumber(){
+    return this->number;
 }
 
-void Set::setRep(Set* x){
-    rep = x;
+Set::Set() {
 }
 
-void Set::makeSet(Set x) {
-    x.setRep(&x);
-    x.rank = 0;
+void Set::setRep(int x) {
+    this->rep = x;
 }
 
-void Set::setRank(int x){
+void Set::makeSet(int x) {
+    this->setRep(x);
+    this->rank = 0;
+}
+
+void Set::setRank(int x) {
     rank = x;
 }
 
-Set* Set::getRep(){
+int Set::getRep() {
     return rep;
 }
 
-int Set::getRank(){
+int Set::getRank() {
     return rank;
 }
 
-void Set::link(Set x, Set y){
-    if(x.getRank() > y.getRank()){
-        y.setRep(&x);
+void Set::link(Set x, Set y) {
+    if (x.getRank() > y.getRank()) {
+        y.setRep(x.getRep());
     }
-    else{
-        x.setRep(&y);
-        if(x.getRank() == y.getRank()){
+    else {
+        x.setRep(y.getRep());
+        if (x.getRank() == y.getRank()) {
             int temp = y.getRank();
-            y.setRank(temp+1);
+            y.setRank(temp + 1);
         }
     }
 }
 
-void Set::unionSet(Set x, Set y){
+void Set::unionSet(Set x, Set y) {
     link(x, y);
 }
 
-Set* Set::findSet(Set x){
-    Set* temp = &x;
-    if(temp != x.getRep()){
-        Set parent = *x.getRep();
-        Set parentRep = *findSet(parent);
-        x.setRep(&parentRep);
-    }
+int Set::findSet(Set x) {
     return x.getRep();
 }

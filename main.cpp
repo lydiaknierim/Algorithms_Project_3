@@ -2,7 +2,7 @@
 #include <iostream>
 #include "Set.h"
 #include <bits/stdc++.h>
-#include "string"
+#include <string>
 using namespace std;
 
 vector<int> numToXYZ(int number, int k, int m, int n){
@@ -126,6 +126,9 @@ int main() {
     vector<Set*> vecN(n);
     vector<vector<int>> months;
     vector<int> deleteNumbers;
+    Set node;
+    Set* currNode;
+    vector<int> coordinate;
 
     for (int arrayK = 0; arrayK < k; arrayK++) {
         for (int arrayM = 0; arrayM < m; arrayM++) {
@@ -153,11 +156,12 @@ int main() {
     for(int j = months.size()-1; j >= 0; j--){
         for(int k = months[j].size()-1; k >= 0; k--){
             int num = months[j][k];
-            Set node = Set();
-            Set* currNode = &node;
-            vector<int> coordinate = numToXYZ(num,k,m,n);
+            currNode = new Set();
+            coordinate = numToXYZ(num,k,m,n);
             galaxy[coordinate[2]][coordinate[1]][coordinate[0]] = currNode;
-            node.makeSet(node);
+            int number = xyzToNum(coordinate, n, m, k);
+            node.setNumber(number);
+            node.makeSet(number);
             numberOfSets++;
             together(node, coordinate, galaxy, n, m, k, numberOfSets);
             cout << "number of sets " << numberOfSets << endl;  
